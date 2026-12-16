@@ -1,7 +1,7 @@
-import { Box, Button, Container, Typography } from '@mui/material';
-import { SearchOff } from '@mui/icons-material';
 import type { Metadata } from 'next';
 import { INSTAGRAM_URL } from './site';
+import MagneticButton from './ui/MagneticButton';
+import LadybugMark from './ui/LadybugMark';
 
 export const metadata: Metadata = {
   title: 'Page Not Found',
@@ -14,91 +14,30 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Container maxWidth="md">
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minHeight: '60vh',
-          textAlign: 'center',
-          py: 4,
-        }}
-      >
-        <SearchOff 
-          sx={{ 
-            fontSize: 80, 
-            color: 'primary.main', 
-            mb: 2 
-          }} 
-        />
-        
-        <Typography variant="h4" component="h1" gutterBottom fontWeight={700}>
-          Page Not Found
-        </Typography>
-        
-        <Typography 
-          variant="h1" 
-          sx={{ 
-            fontSize: { xs: '4rem', md: '6rem' },
-            fontWeight: 700,
-            color: 'primary.main',
-            lineHeight: 1,
-            mb: 2
-          }}
+    <section className="min-h-[100svh] flex flex-col items-center justify-center text-center px-6 py-20 max-w-[680px] mx-auto">
+      <LadybugMark className="w-16 h-16 mb-6" />
+      <p className="text-[0.76rem] uppercase tracking-[0.18em] text-[#2e513e]">404 · Lost in the clouds</p>
+      <h1 className="mt-3 font-serif-display font-light text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.04] tracking-[-0.03em] text-[#133422]">
+        We couldn’t find <em className="italic">that page.</em>
+      </h1>
+      <p className="mt-5 text-[1.02rem] leading-[1.65] text-[#133422]/75 max-w-[40ch]">
+        It may have drifted somewhere else. Head back home or find us on Instagram.
+      </p>
+      <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <MagneticButton href="/" variant="ink">
+          <span>Back to the sky</span>
+          <span aria-hidden="true">→</span>
+        </MagneticButton>
+        <MagneticButton
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          variant="ghost"
         >
-          404
-        </Typography>
-        
-        <Typography 
-          variant="body1" 
-          color="text.secondary" 
-          sx={{ mb: 4, maxWidth: 600 }}
-        >
-          Sorry, we couldn&apos;t find the page you&apos;re looking for. 
-          The page may have been moved, deleted, or you may have entered an incorrect URL.
-        </Typography>
-
-        <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Button
-            variant="contained"
-            color="primary"
-            href="/"
-            size="large"
-          >
-            Go Home
-          </Button>
-          
-          <Button
-            variant="outlined"
-            color="primary"
-            href="#programs"
-            size="large"
-          >
-            View Programs
-          </Button>
-        </Box>
-
-        <Box sx={{ mt: 6 }}>
-          <Typography variant="body2" color="text.secondary">
-            Need help? Contact us at{' '}
-            <Box
-              component="a"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              sx={{ 
-                color: 'primary.main', 
-                textDecoration: 'underline',
-                fontWeight: 600
-              }}
-            >
-              @yeshelpnetwork
-            </Box>
-          </Typography>
-        </Box>
-      </Box>
-    </Container>
+          <span>@yeshelpnetwork</span>
+          <span aria-hidden="true">↗</span>
+        </MagneticButton>
+      </div>
+    </section>
   );
 }

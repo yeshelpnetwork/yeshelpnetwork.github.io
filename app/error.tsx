@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Box, Button, Container, Typography } from '@mui/material';
-import { ErrorOutline } from '@mui/icons-material';
+import MagneticButton from './ui/MagneticButton';
+import LadybugMark from './ui/LadybugMark';
 
 export default function Error({
   error,
@@ -11,103 +11,28 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const isDevelopment = process.env.NODE_ENV === 'development';
-
   useEffect(() => {
-    const payload = isDevelopment
-      ? error
-      : {
-          type: error.name || 'Unknown',
-          digest: error.digest || 'No digest',
-          timestamp: new Date().toISOString(),
-        };
-
-    console.error('Application error:', payload);
-  }, [error, isDevelopment]);
+    console.error('Application error:', error.message || error.name);
+  }, [error]);
 
   return (
-    <Container maxWidth="md">
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minHeight: '60vh',
-          textAlign: 'center',
-          py: 4,
-        }}
-      >
-        <ErrorOutline 
-          sx={{ 
-            fontSize: 80, 
-            color: 'error.main', 
-            mb: 2 
-          }} 
-        />
-        
-        <Typography variant="h4" component="h1" gutterBottom fontWeight={700}>
-          Something went wrong
-        </Typography>
-        
-        <Typography 
-          variant="body1" 
-          color="text.secondary" 
-          sx={{ mb: 4, maxWidth: 600 }}
-        >
-          We apologize for the inconvenience. An unexpected error has occurred. 
-          Please try refreshing the page or contact us if the problem persists.
-        </Typography>
-
-        <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={reset}
-            size="large"
-          >
-            Try Again
-          </Button>
-          
-          <Button
-            variant="outlined"
-            color="primary"
-            href="/"
-            size="large"
-          >
-            Go Home
-          </Button>
-        </Box>
-
-        {isDevelopment && error.message && (
-          <Box
-            sx={{
-              mt: 4,
-              p: 2,
-              bgcolor: 'grey.100',
-              borderRadius: 1,
-              maxWidth: '100%',
-              overflow: 'auto',
-            }}
-          >
-            <Typography variant="caption" color="error.main">
-              Development Error Details:
-            </Typography>
-            <Typography 
-              variant="body2" 
-              component="pre" 
-              sx={{ 
-                fontFamily: 'monospace', 
-                fontSize: '0.75rem',
-                whiteSpace: 'pre-wrap',
-                wordBreak: 'break-word'
-              }}
-            >
-              {error.message}
-            </Typography>
-          </Box>
-        )}
-      </Box>
-    </Container>
+    <section className="min-h-[100svh] flex flex-col items-center justify-center text-center px-6 py-20 max-w-[680px] mx-auto">
+      <LadybugMark className="w-16 h-16 mb-6" />
+      <p className="text-[0.76rem] uppercase tracking-[0.18em] text-[#2e513e]">Unexpected hiccup</p>
+      <h1 className="mt-3 font-serif-display font-light text-[clamp(2.2rem,5.5vw,4rem)] leading-[1.06] tracking-[-0.03em] text-[#133422]">
+        Something slipped <em className="italic">off course.</em>
+      </h1>
+      <p className="mt-5 text-[1.02rem] leading-[1.65] text-[#133422]/75 max-w-[42ch]">
+        Give it another try or drift back to the start.
+      </p>
+      <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <MagneticButton onClick={reset} variant="ink">
+          <span>Try again</span>
+        </MagneticButton>
+        <MagneticButton href="/" variant="ghost">
+          <span>Back home</span>
+        </MagneticButton>
+      </div>
+    </section>
   );
 }
